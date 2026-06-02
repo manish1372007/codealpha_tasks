@@ -1,0 +1,6 @@
+{
+  "name": "Language Translator",
+  "description": "A professional and precise language translation platform that offers text translation, automatic language detection, translation history, and real-time text-to-speech feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

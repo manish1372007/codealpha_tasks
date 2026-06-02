@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+.element {
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.element:hover, .element:focus-visible {
+  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .element:hover, .element:focus-visible {
+    transform: scale(1.03) translateY(-4px);
+  }
+}
+
+/* Liquid Glass — 2025–26 translucent UI recipe.
+   Works on any colorful background; flat backgrounds will look subtler. */
+.glass {
+  position: relative;
+  background: radial-gradient(ellipse 130% 90% at 50% 0%, rgba(255, 255, 255, 0.180) 0%, rgba(255, 255, 255, 0.100) 45%, rgba(255, 255, 255, 0.050) 100%);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-radius: 24px;
+  box-shadow: 0 15px 45px -11px rgba(0, 0, 0, 0.283), 0 1px 2px rgba(0, 0, 0, 0.141), inset 0 0 8px rgba(255, 255, 255, 0.098), inset 0 4px 8px -4px rgba(0, 0, 0, 0.060), inset 0 -1px 1px rgba(255, 255, 255, 0.154), inset 0 1px 1px rgba(255, 255, 255, 0.700), inset 0 0 0 1px rgba(255, 255, 255, 0.380);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+/* Dark mode specific tweak for liquid glass */
+.dark .glass {
+  background: radial-gradient(ellipse 130% 90% at 50% 0%, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.35) 45%, rgba(15, 23, 42, 0.25) 100%);
+  box-shadow: 0 15px 45px -11px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 0 8px rgba(255, 255, 255, 0.05), inset 0 4px 8px -4px rgba(0, 0, 0, 0.1), inset 0 -1px 1px rgba(255, 255, 255, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* Specular sheen — radial arc catching the top curve of the slab. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 110% 65% at 50% -15%, rgba(255, 255, 255, 0.550) 0%, rgba(255, 255, 255, 0) 70%);
+  opacity: 1.00;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dark .glass::before {
+  background: radial-gradient(ellipse 110% 65% at 50% -15%, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Inner rim — composes with the outer rim on the same edge for a
+   brighter "lensing" line. Drawn at inset:0 so it doesn't show as a
+   parallel ring on small elements like icons or toggles. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.530), inset 0 1px 0 rgba(255, 255, 255, 0.800), inset 0 -1px 0 rgba(255, 255, 255, 0.175);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dark .glass::after {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass > * { position: relative; z-index: 2; }
+
+/* Graceful fallback for browsers without backdrop-filter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, 0.550);
+  }
+  .dark .glass {
+    background: rgba(15, 23, 42, 0.85);
+  }
+}
